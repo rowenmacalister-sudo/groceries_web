@@ -1,5 +1,12 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ShopProvider } from "../context/ShopContext"; 
+
+
+
+import { Toaster } from "react-hot-toast";
+import Navbar from "../components/Navbar"; 
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +26,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className="bg-gray-50 text-black">
+        <ShopProvider>
+          <Toaster position="top-right" />
+          <Navbar />
+          <div className="container mx-auto p-6">{children}</div>
+        </ShopProvider>
       </body>
     </html>
   );
